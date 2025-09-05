@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: layout(~{::content})}">
+<th:block th:fragment="content">
+    <div class="text-center my-5">
+        <h1 class="display-4">Welcome to Orion</h1>
+        <p class="lead">Your intelligent database assistant.</p>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-sm mb-4">
+                <div class="card-body p-4">
+                    <h2 class="card-title h4 mb-3">Ask your database a question</h2>
+                    <p class="text-muted">Enter a question in plain English, and Orion will generate the SQL and get the results for you.</p>
+                    <form id="query-form" action="/results" method="post">
+                        <div class="mb-3">
+                            <textarea class="form-control" id="query" name="query" rows="4" required placeholder="e.g., 'Show me all products in the 'Electronics' category'"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg w-100">
+                            <i class="fas fa-paper-plane me-2"></i> Submit Question
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <h2 class="card-title h4 mb-3"><i class="fas fa-database me-2"></i> Database Tables</h2>
+                    <div th:if="${tables.isEmpty()}">
+                        <p class="text-muted">No tables found in the database.</p>
+                    </div>
+                    <ul class="list-group list-group-flush" th:unless="${tables.isEmpty()}">
+                        <li class="list-group-item px-0" th:each="table : ${tables}">
+                            <i class="fas fa-table me-2 text-secondary"></i>
+                            <span th:text="${table}"></span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</th:block>
+</html>

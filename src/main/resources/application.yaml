@@ -1,0 +1,17 @@
+# OpenAI API Key - It's recommended to use an environment variable instead of hardcoding it.
+# For example: OPENAI_API_KEY=${env.OPENAI_API_KEY}
+openai:
+  api:
+    key: OPENAI_API_KEY=${env.OPENAI_API_KEY}
+spring:
+  h2:
+    console:
+      enabled: true
+  datasource:
+    url: jdbc:h2:mem:orion_db;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;MODE=PostgreSQL
+    driverClassName: org.h2.Driver
+    username: sa
+    password: 
+  liquibase:
+    enabled: true
+    change-log: classpath:/db/changelog/master.xml
